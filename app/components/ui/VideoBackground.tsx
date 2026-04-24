@@ -1,44 +1,37 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { useState } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
 
 const VideoBackground = ({ forHero }: { forHero?: boolean }) => {
-  const videoSrc =
-    'https://res.cloudinary.com/dbibwzs6c/video/upload/v1766826032/website-video-1_tp03pn.mp4'
+  const sectionRef = useRef<HTMLDivElement | null>(null)
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  })
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ['-10%', '10%'])
 
-  const posterSrc =
-    'https://res.cloudinary.com/dbibwzs6c/image/upload/v1766826566/thumbnail_rlq1tk.jpg'
-
-  const [loaded, setLoaded] = useState(false)
+  const imageSrc = '/backgrounds/hero-img.jpg'
 
   return (
-    <div className='relative w-full h-[42vh] sm:h-[50vh] md:h-[55vh] lg:h-[60vh] overflow-hidden bg-black'>
-      {/* Poster image */}
-      <motion.img
-        src={posterSrc}
-        alt=''
-        className='absolute inset-0 w-full h-full object-cover'
-        initial={{ opacity: 1 }}
-        animate={{ opacity: loaded ? 0 : 1 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-      />
-
-      {/* Video */}
-      <motion.video
-        className='absolute inset-0 w-full h-full object-cover will-change-transform'
-        src={videoSrc}
-        poster={posterSrc}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload='metadata'
-        onCanPlay={() => setLoaded(true)}
-        initial={{ scale: 1.12, opacity: 0 }}
-        animate={{ scale: 1.0, opacity: loaded ? 1 : 0 }}
-        transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-      />
+    <div
+      ref={sectionRef}
+      className='relative w-full h-[42vh] sm:h-[50vh] md:h-[55vh] lg:h-[60vh] overflow-hidden bg-black'
+    >
+      <motion.div
+        className='absolute inset-x-0 -top-[12%] -bottom-[12%] will-change-transform'
+        style={{ y: backgroundY }}
+        initial={{ scale: 1.08, opacity: 0.75 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <img
+          src={imageSrc}
+          alt=''
+          className='h-full w-full object-cover'
+          draggable={false}
+        />
+      </motion.div>
 
       {/* Overlays */}
       <motion.div

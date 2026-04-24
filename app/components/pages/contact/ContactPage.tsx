@@ -74,7 +74,7 @@ const ContactPage = () => {
 
       <div className='relative z-10 max-w-7xl mx-auto px-6 lg:px-0'>
         <motion.div
-          className='grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start lg:items-center'
+          className='grid grid-cols-1 max-w-[1000px] mx-auto gap-10 lg:gap-14 items-start lg:items-center'
           initial='hidden'
           whileInView='show'
           viewport={{ once: true, margin: '-100px' }}
@@ -84,7 +84,7 @@ const ContactPage = () => {
           }}
         >
           {/* Left: Logo / image */}
-          <motion.div
+          {/* <motion.div
             className='order-2 lg:order-1'
             variants={{
               hidden: { opacity: 0, y: 18 },
@@ -108,11 +108,11 @@ const ContactPage = () => {
               Prefer chatting first? Message us and we’ll respond as soon as we
               can.
             </p>
-          </motion.div>
+          </motion.div> */}
 
           {/* Right: Content + form */}
           <motion.div
-            className='order-1 lg:order-2 w-full'
+            className='order-1 lg:order-2 w-full mx-auto'
             variants={{
               hidden: { opacity: 0, y: 18 },
               show: {
