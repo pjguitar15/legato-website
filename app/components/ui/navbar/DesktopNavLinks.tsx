@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { NavItem } from './Navbar'
-import { motion } from 'framer-motion'
 import { FiChevronDown } from 'react-icons/fi'
 
 export default function DesktopNavLinks({ items }: { items: NavItem[] }) {
@@ -18,63 +17,55 @@ export default function DesktopNavLinks({ items }: { items: NavItem[] }) {
             pathname.startsWith(item.href + '/') ||
             item.sublinks?.some((sub) => pathname === sub.href)
 
-          // ITEM WITH SUBLINKS (HOVER DROPDOWN)
           if (item.sublinks && item.sublinks.length > 0) {
             return (
               <div key={item.label} className='relative group'>
-                {/* Parent link */}
                 <Link
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`inline-flex items-center gap-2 px-6 py-6 text-sm font-medium transition-colors whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1.5 px-5 py-6 text-sm font-medium transition-colors whitespace-nowrap relative ${
                     isActive
-                      ? 'text-white bg-zinc-900'
-                      : 'text-gray-300 hover:text-white hover:bg-white/5'
+                      ? 'text-amber-400 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-amber-400'
+                      : 'text-zinc-400 hover:text-white'
                   }`}
                 >
                   {item.label}
-                  <FiChevronDown className='text-sm transition-transform duration-200 group-hover:rotate-180' />
+                  <FiChevronDown className='text-xs transition-transform duration-200 group-hover:rotate-180' />
                 </Link>
 
                 {/* Dropdown */}
-                <motion.div
-                  initial={{ opacity: 0, y: -8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.2, ease: 'easeOut' }}
-                  className='absolute left-0 top-full z-50 hidden min-w-[220px] bg-zinc-900 border border-white/10 shadow-xl group-hover:block'
-                >
+                <div className='absolute left-0 top-full z-50 hidden min-w-[220px] bg-zinc-950/95 backdrop-blur-md border border-white/8 shadow-2xl shadow-black/50 group-hover:block'>
+                  <div className='h-0.5 w-full bg-gradient-to-r from-amber-500/60 to-orange-500/60' />
                   {item.sublinks.map((sub) => {
                     const isSubActive = pathname === sub.href
-
                     return (
                       <Link
                         key={sub.label}
                         href={sub.href}
                         className={`block px-5 py-3 text-sm transition-colors ${
                           isSubActive
-                            ? 'text-white bg-white/10'
-                            : 'text-gray-300 hover:text-white hover:bg-white/5'
+                            ? 'text-amber-400 bg-white/5'
+                            : 'text-zinc-400 hover:text-white hover:bg-white/4'
                         }`}
                       >
                         {sub.label}
                       </Link>
                     )
                   })}
-                </motion.div>
+                </div>
               </div>
             )
           }
 
-          // ITEM WITHOUT SUBLINKS
           return (
             <Link
               key={item.label}
               href={item.href}
               aria-current={isActive ? 'page' : undefined}
-              className={`inline-flex items-center px-6 py-6 text-sm font-medium transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center px-5 py-6 text-sm font-medium transition-colors whitespace-nowrap relative ${
                 isActive
-                  ? 'text-white bg-zinc-900'
-                  : 'text-gray-300 hover:text-white hover:bg-white/5'
+                  ? 'text-amber-400 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-amber-400'
+                  : 'text-zinc-400 hover:text-white'
               }`}
             >
               {item.label}

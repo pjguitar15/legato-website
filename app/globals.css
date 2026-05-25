@@ -9,8 +9,11 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #09090b;
+  --foreground: #fafafa;
+  --accent-primary: #f59e0b;
+  --accent-secondary: #f97316;
+  --accent-glow: rgba(245, 158, 11, 0.15);
   font-family: var(--font-montserrat), system-ui, -apple-system, sans-serif !important;
 }
 
@@ -33,19 +36,14 @@ body {
 /* Marquee */
 
 :root {
-  --color-text: #0b1120;         /* navy-like */
-  --color-bg: #020617;           /* dark background */
+  --color-text: #0b1120;
+  --color-bg: #020617;
   --color-bg-accent: #111827;
   --size: clamp(10rem, 1rem + 40vmin, 30rem);
   --gap: calc(var(--size) / 14);
   --duration: 60s;
   --scroll-start: 0;
   --scroll-end: calc(-100% - var(--gap));
-}
-
-.marginauto {
-  border: yellow 2px solid;
-  margin: auto !important;
 }
 
 /* Marquee core */
@@ -115,26 +113,44 @@ body {
 
 /* Modern scrollbar (WebKit: Chrome/Edge/Safari) */
 .scrollbar-modern::-webkit-scrollbar {
-  width: 10px;
+  width: 6px;
 }
 
 .scrollbar-modern::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.3);
 }
 
 .scrollbar-modern::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(99, 102, 241, 0.9));
+  background: linear-gradient(180deg, #f59e0b, #f97316);
   border-radius: 999px;
-  border: 2px solid rgba(0, 0, 0, 0.35);
 }
 
 .scrollbar-modern::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgb(255, 255, 255), rgba(236, 72, 153, 0.95));
+  background: linear-gradient(180deg, #fbbf24, #fb923c);
 }
 
 /* Firefox */
 .scrollbar-modern {
   scrollbar-width: thin;
-  scrollbar-color: rgba(254, 255, 255, 0.9) rgba(255, 255, 255, 0.06);
+  scrollbar-color: #f59e0b rgba(0, 0, 0, 0.3);
+}
+
+/* Spotlight pulse animation for hero */
+@keyframes spotlight-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.05); }
+}
+
+.spotlight-pulse {
+  animation: spotlight-pulse 4s ease-in-out infinite;
+}
+
+/* Scroll indicator bounce */
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(8px); opacity: 0.5; }
+}
+
+.scroll-bounce {
+  animation: scroll-bounce 1.8s ease-in-out infinite;
 }

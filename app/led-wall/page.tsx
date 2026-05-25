@@ -1,16 +1,16 @@
 import { Metadata } from 'next'
-import FullImageWithTextOverlay from '../components/ui/FullImageWithTextOverlay'
+import LedWallPage from '../components/pages/LedWallPage'
 
 export const metadata: Metadata = {
-  title: 'Sound & Lighting Services for Events | LED Wall',
+  title: 'LED Wall Rental for Events | Legato Sounds & Lights',
   description:
-    'We also offer LED Wall Rental Services. High-quality sound systems and professional lighting services for weddings, corporate events, and celebrations. ',
+    'Professional LED wall rental for corporate events, weddings, concerts, and church events in Cavite. Full HD modular panels, IMAG, branded content, and stage backdrops.',
 }
 
 export default function page() {
   return (
     <main>
-      <FullImageWithTextOverlay />
+      <LedWallPage />
     </main>
   )
 }

@@ -95,14 +95,7 @@ const PackageModal = ({
 
               <Link
                 href='/contact'
-                className='w-full sm:w-auto
-        inline-flex items-center justify-center
-        px-6 py-3 lg:px-8 lg:py-4
-        bg-linear-to-r from-emerald-600 to-cyan-600
-        text-white font-semibold tracking-wide
-        hover:scale-105 hover:shadow-lg
-        transition-all duration-300
-        text-sm lg:text-base'
+                className='w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-black font-bold text-sm uppercase tracking-widest hover:from-amber-400 hover:to-orange-400 hover:scale-105 transition-all duration-300'
               >
                 Request a Quote
               </Link>
@@ -122,7 +115,7 @@ const PackageModal = ({
                         key={index}
                         className='flex items-start gap-3 text-zinc-200'
                       >
-                        <span className='mt-1 h-1.5 w-1.5 rounded-full bg-zinc-500 shrink-0' />
+                        <span className='mt-1 h-1.5 w-1.5 rounded-full bg-amber-400/60 shrink-0' />
                         <span>{item}</span>
                       </li>
                     ))}

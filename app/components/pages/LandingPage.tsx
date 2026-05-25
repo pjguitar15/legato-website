@@ -1,5 +1,5 @@
 'use client'
-import HeroWithImage from '../ui/HeroWithImage'
+
 import MarqueeLogos from '../sections/MarqueeLogos'
 import { motion } from 'framer-motion'
 import SectionIntro from '../ui/SectionIntro'
@@ -9,6 +9,12 @@ import TestimonialSection from '../ui/TestimonialSection'
 import { useRouter } from 'next/navigation'
 import CompaniesThatBooked from '../sections/CompaniesThatBooked'
 import VideoBackground from '../ui/VideoBackground'
+import StatsBar from '../sections/StatsBar'
+import EventTypesGrid from '../sections/EventTypesGrid'
+import HowItWorks from '../sections/HowItWorks'
+import PortfolioGallery from '../sections/PortfolioGallery'
+import ImmersiveBanner from '../sections/ImmersiveBanner'
+import FounderSection from '../sections/FounderSection'
 
 const testimonials = [
   {
@@ -38,12 +44,7 @@ const serviceCards = [
       'Complete audio and lighting solutions for any event size, from intimate gatherings to large-scale productions.',
     imageSrc: '/event-types/corporate.jpg',
     icon: <MdMusicNote />,
-    features: [
-      'Crystal Clear Audio',
-      'Professional Mics',
-      'Stage Lighting',
-      'Real-time Mixing',
-    ],
+    features: ['Crystal Clear Audio', 'Professional Mics', 'Stage Lighting', 'Real-time Mixing'],
     href: '/sounds-and-lights',
   },
   {
@@ -58,7 +59,7 @@ const serviceCards = [
   {
     title: 'LED Wall',
     description:
-      'Stunning visual effects with professional LED walls and dynamic lighting to enhance your event atmosphere.',
+      'Stunning visual effects with professional LED walls and dynamic lighting to elevate your event atmosphere.',
     imageSrc: '/backgrounds/led-wall.jpg',
     icon: <MdLightbulb />,
     features: ['LED Walls', 'Moving Lights', 'Stage Wash', 'Effect Lighting'],
@@ -69,56 +70,64 @@ const serviceCards = [
 const LandingPage = () => {
   const router = useRouter()
 
-  const bookNowAction = () => {
-    router.push('/sounds-and-lights')
-  }
   return (
     <div className='flex flex-col bg-zinc-950'>
+
+      {/* Hero */}
       <VideoBackground forHero />
-      <div className='w-full bg-black pb-6 pt-5'>
+
+      {/* Stats */}
+      <StatsBar />
+
+      {/* Brand marquee */}
+      <div className='w-full bg-black py-5'>
         <MarqueeLogos />
       </div>
 
-      {/* Hero with Image */}
-      <HeroWithImage
-        subtitle='HOW WE SATISFY CLIENTS'
-        title='Quality Equipment and Professionalism'
-        description='Proudly based in Cavite, we specialize in transforming events through exceptional sound and lighting. Our mission is to provide all kinds of events with the professional quality they need to stand out. Our experienced team and premium equipment ensure an unforgettable experience for clients in Cavite and surrounding areas.'
-        imageSrc='/backgrounds/landing-bg.jpg'
-        imageAlt='Professional event setup'
-        ctaText='VIEW OUR PACKAGES'
-        ctaAction={bookNowAction}
-      />
       {/* Services */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className='pt-12'
+        className='pt-16'
       >
         <SectionIntro
+          eyebrow='What We Offer'
           title='Our Services'
-          description='From intimate gatherings to large-scale events, we provide comprehensive sound and lighting solutions tailored to your needs.'
+          description='From intimate gatherings to large-scale events, comprehensive sound and lighting solutions tailored to your needs.'
         />
       </motion.div>
       <ServiceCardGrid cards={serviceCards} />
 
-      {/* Why Choose Us */}
-      <HeroWithImage
-        subtitle='Our Advantage'
-        title='Why Events Trust Legato'
-        description='With professional-grade equipment, experienced technicians, and a dedication to excellence, we ensure your event sounds incredible and looks stunning. Every detail matters, and we handle it all.'
-        imageSrc='/event-types/simple-wedding.jpg'
-        imageAlt='Professional event lighting'
-        ctaText='Book Now'
-        ctaAction={bookNowAction}
+      {/* Event types bento */}
+      <EventTypesGrid />
+
+      {/* Immersive banner */}
+      <ImmersiveBanner
+        imageSrc='/backgrounds/stage.webp'
+        subheading='Built for Live Events'
+        heading='The Stage is Yours. We Handle the Rest.'
+        ctaText='See Our Packages'
+        ctaHref='/sounds-and-lights'
+        dimness={0.55}
       />
+
+      {/* Portfolio grid */}
+      <PortfolioGallery />
+
+      {/* Founder */}
+      <FounderSection />
+
+      {/* How it works */}
+      <HowItWorks />
+
+      {/* Client logos */}
       <CompaniesThatBooked />
-      <TestimonialSection
-        testimonials={testimonials}
-        title='What Our Clients Say'
-      />
+
+      {/* Testimonials */}
+      <TestimonialSection testimonials={testimonials} title='What Our Clients Say' />
+
     </div>
   )
 }
